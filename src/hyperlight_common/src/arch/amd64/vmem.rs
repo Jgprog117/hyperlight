@@ -439,7 +439,7 @@ pub unsafe fn virt_to_phys<'a, Op: TableOps + 'a>(
     let vmax = core::cmp::min(vmin + len, 1u64 << VA_BITS);
     modify_ptes::<47, 39, Op, _>(MapRequest {
         table_base: op.as_ref().root_table(),
-        vmin: address,
+        vmin,
         len: vmax - vmin,
         update_parent: UpdateParentNone {},
     })
