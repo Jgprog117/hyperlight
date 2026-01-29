@@ -273,7 +273,7 @@ fn filtered_mappings<'a>(
     }
     .filter_map(move |(gva, gpa, bm)| {
         // the scratch map doesn't count
-        if gva > scratch_base_gva(scratch_size) {
+        if gva >= scratch_base_gva(scratch_size) {
             return None;
         }
         // neither does the mapping of the snapshot's own page tables
